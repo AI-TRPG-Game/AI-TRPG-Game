@@ -84,7 +84,8 @@ LLM 未按要求输出合法 JSON 时，系统会自动重试一次，两次均�
 ### 1. 克隆项目并安装依赖
 
 ```bash
-git clone https://github.com/AI-TRPG-Game/AI-TRPG-Game
+# 直接克隆当前开发分支 strict_output
+git clone -b strict_output https://github.com/AI-TRPG-Game/AI-TRPG-Game
 cd AI-TRPG-Game
 
 # 一键安装根目录 + 后端全部依赖（postinstall 自动处理）
@@ -106,10 +107,10 @@ cp .env.example .env
 ```env
 LLM_API_KEY=your-api-key-here
 LLM_BASE_URL=https://api.deepseek.com
-LLM_MODEL=deepseek-chat
+LLM_MODEL=deepseek-v4-flash
 ```
 
-> 推荐使用 **DeepSeek v4** 系列模型，性价比高且支持 JSON 输出模式。使用其他模型（如 GPT-4o）时将 `LLM_BASE_URL` 和 `LLM_MODEL` 改为对应值即可。
+> 默认模型为 **deepseek-v4-flash**（2500 并发，1 元/百万输入，性价比高且支持 JSON 输出与工具调用）。如需更高质量叙事，可将 `LLM_MODEL` 改为 `deepseek-v4-pro`（500 并发，3 元/百万输入）。使用其他模型（如 GPT-4o）时将 `LLM_BASE_URL` 和 `LLM_MODEL` 改为对应值即可。
 >
 > `.env` 已被 `.gitignore` 排除，不会上传到 GitHub。你的 API Key 不会泄露。
 

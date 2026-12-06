@@ -24,7 +24,7 @@ export class OpenAICompatibleProvider extends LLMProvider {
     // 允许 .env 中配置 https://api.deepseek.com 或 https://api.deepseek.com/beta
     const rawBase = (baseUrl || 'https://api.deepseek.com').replace(/\/$/, '');
     this.baseUrl = rawBase.endsWith('/beta') ? rawBase : `${rawBase}/beta`;
-    this.model = model || 'deepseek-v4-pro';
+    this.model = model || 'deepseek-v4-flash';
     // 官方文档：thinking.type 合法值为 'enabled' / 'disabled'，'adaptive' 已废弃
     this.thinkingType = process.env.LLM_THINKING_TYPE === 'disabled' ? 'disabled' : 'enabled';
   }

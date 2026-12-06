@@ -160,17 +160,17 @@ export const FLOW_REASONING_EFFORT = {
 
 // ── 模型路由（D18 分层模型路由） ──
 // 官方文档：deepseek-v4-pro（500 并发，3 元/百万输入）vs deepseek-v4-flash（2500 并发，1 元/百万输入）
-// 策略：高质量叙事/规则判定 → pro；高频低复杂度 → flash
-// 注意：null 表示使用 .env 中 LLM_MODEL 默认值
+// 默认模型为 deepseek-v4-flash（.env 中 LLM_MODEL）；null 表示使用默认值
+// 策略：如需高质量叙事/规则判定，可将对应 flowType 显式指定为 'deepseek-v4-pro'
 export const FLOW_MODEL = {
-  [FlowType.WORLD_GEN]: null,             // 世界观创作 → pro（默认）
-  [FlowType.CHARACTER_GEN]: null,          // 数值计算 → pro
-  [FlowType.KEY_CHARACTER_GEN]: null,      // 数值计算 → pro
-  [FlowType.STORY_OPENING]: null,         // 开场叙事 → pro
-  [FlowType.NARRATION_I]: null,           // 核心叙事 → pro
-  [FlowType.NARRATION_II]: null,          // 核心叙事 → pro
-  [FlowType.HISTORY_SUMMARY]: 'deepseek-v4-flash',  // 摘要任务 → flash（降本 2/3）
-  [FlowType.ENDING_GEN]: null,            // 结局生成 → pro（默认）
+  [FlowType.WORLD_GEN]: null,             // 世界观创作 → 默认模型
+  [FlowType.CHARACTER_GEN]: null,          // 数值计算 → 默认模型
+  [FlowType.KEY_CHARACTER_GEN]: null,      // 数值计算 → 默认模型
+  [FlowType.STORY_OPENING]: null,         // 开场叙事 → 默认模型
+  [FlowType.NARRATION_I]: null,           // 核心叙事 → 默认模型
+  [FlowType.NARRATION_II]: null,          // 核心叙事 → 默认模型
+  [FlowType.HISTORY_SUMMARY]: 'deepseek-v4-flash',  // 摘要任务 → flash（显式指定）
+  [FlowType.ENDING_GEN]: null,            // 结局生成 → 默认模型
 };
 
 // ── stop 序列配置 ──
