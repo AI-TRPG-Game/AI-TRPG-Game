@@ -1,0 +1,81 @@
+[
+  {
+    "card_id": "item_lucky_charm",
+    "name": "幸运兔脚",
+    "type": "item",
+    "rarity": "rare",
+    "description": "一只风干的兔子脚，传说能带来好运。握在手中时似乎能感受到一丝微弱的温暖。",
+    "status": "已获得",
+    "effect": {
+      "type": "luck_reroll",
+      "value": 1,
+      "description": "关键判定时可消耗此道具，将一次失败改为成功（仅限一次）"
+    }
+  },
+  {
+    "card_id": "item_med_kit",
+    "name": "急救包",
+    "type": "item",
+    "rarity": "common",
+    "description": "一个标准的便携急救包，内含绷带、消毒酒精、止血带等基本医疗用品。",
+    "status": "已获得",
+    "effect": {
+      "type": "hp_restore",
+      "value": 3,
+      "description": "使用后恢复3点HP（仅限一次）"
+    }
+  },
+  {
+    "card_id": "item_trench_knife",
+    "name": "战术匕首",
+    "type": "item",
+    "rarity": "common",
+    "description": "一把制式军刀，刀身带有防锈涂层，握把处有防滑纹理。",
+    "status": "已获得",
+    "effect": {
+      "type": "skill_bonus",
+      "skill": "斗殴",
+      "value": 5,
+      "description": "携带时斗殴技能+5"
+    }
+  },
+  {
+    "card_id": "item_torch",
+    "name": "强光手电筒",
+    "type": "item",
+    "rarity": "common",
+    "description": "铝合金外壳的LED手电筒，防水防摔，最强档可达500流明。",
+    "status": "已获得",
+    "effect": {
+      "type": "exploration",
+      "description": "提供可靠的照明，在黑暗中不会丢失方位感"
+    }
+  },
+  {
+    "card_id": "item_old_journal",
+    "name": "前辈的探险笔记",
+    "type": "item",
+    "rarity": "uncommon",
+    "description": "一本泛黄的笔记本，记录了一位老探险家的经验之谈。扉页写着：'给后来者'。",
+    "status": "已获得",
+    "effect": {
+      "type": "skill_bonus",
+      "skill": "侦查",
+      "value": 5,
+      "description": "携带时侦查技能+5，偶尔提供环境线索提示"
+    }
+  },
+  {
+    "card_id": "item_sanity_book",
+    "name": "慰藉之书",
+    "type": "item",
+    "rarity": "uncommon",
+    "description": "一本袖珍的诗集，纸张虽旧但排印精美。阅读它能让人暂时忘却恐惧。",
+    "status": "已获得",
+    "effect": {
+      "type": "san_restore",
+      "value": 5,
+      "description": "使用后恢复5点SAN（仅限一次）"
+    }
+  }
+]

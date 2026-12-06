@@ -48,50 +48,6 @@
                                  └────────────────┘
 ```
 
-### 后端目录结构
-
-```
-backend/
-├── src/
-│   ├── index.js                    # 入口：初始化 DB、LLM Provider、启动 Express
-│   ├── api/
-│   │   ├── GameController.js       # RESTful API 路由与 SSE 端点
-│   │   └── StreamEmitter.js        # 内存流事件管理器
-│   ├── config/
-│   │   └── GameConfig.js           # 摘要阈值、阶段引导文案等配置
-│   ├── domain/
-│   │   ├── GameSession.js          # 核心领域模型（会话状态）
-│   │   ├── ParsedLLMOutput.js      # LLM 解析结果的数据结构
-│   │   └── enums.js                # Phase / SubState / FlowType 等枚举
-│   ├── llm/
-│   │   ├── LLMProvider.js          # LLM 调用抽象基类
-│   │   └── OpenAICompatibleProvider.js  # OpenAI 兼容 API 实现
-│   ├── orchestrator/
-│   │   ├── GameOrchestrator.js     # 核心编排器：流程调度、LLM 调用、重试、骰子分支
-│   │   └── PhaseManager.js         # 阶段状态机：权限校验与流转
-│   ├── persistence/
-│   │   ├── database.js             # SQLite 初始化与 migration
-│   │   └── SessionRepository.js    # 会话 CRUD
-│   └── services/
-│       ├── InputAssembler.js       # 根据 FlowType 组装 LLM 请求 messages
-│       ├── PromptTemplateRegistry.js # 各阶段的 System Prompt 模板
-│       ├── JsonOutputParser.js     # LLM JSON 输出解析
-│       ├── OutputProcessor.js      # 解析结果分发（叙述/骰子/设定/摘要）
-│       ├── EntityUpdater.js        # 更新地点、NPC、物品、HP/SAN 等状态
-│       ├── TextRefiner.js          # 将 JSON 重构为可读文本 + HTML
-│       ├── DiceService.js          # 真随机骰子服务
-│       ├── OptionResolver.js       # 选项快捷输入解析
-│       ├── SaveExtractor.js        # 从 LLM 输出中提取世界/人物设定
-│       ├── ConversationHistoryBuilder.js # 对话历史格式化
-│       ├── HistorySummarizer.js    # 历史摘要自动触发
-│       ├── NecessarySettingsBuilder.js   # 必要设定文本组装
-│       └── JsonSchemaRegistry.js   # JSON Schema 定义（备用）
-├── test/
-│   └── smoke.js                    # 冒烟测试
-├── .env                            # 环境变量（API Key、模型配置）
-└── package.json
-```
-
 ### 游戏阶段流转
 
 ```
@@ -153,11 +109,26 @@ LLM_BASE_URL=https://api.deepseek.com
 LLM_MODEL=deepseek-chat
 ```
 
-> 推荐使用 **DeepSeek v3/v4** 系列模型，性价比高且支持 JSON 输出模式。使用其他模型（如 GPT-4o）时将 `LLM_BASE_URL` 和 `LLM_MODEL` 改为对应值即可。
+> 推荐使用 **DeepSeek v4** 系列模型，性价比高且支持 JSON 输出模式。使用其他模型（如 GPT-4o）时将 `LLM_BASE_URL` 和 `LLM_MODEL` 改为对应值即可。
 >
 > `.env` 已被 `.gitignore` 排除，不会上传到 GitHub。你的 API Key 不会泄露。
 
-### 3. 启动项目（一条命令）
+### 3. 启动项目
+
+#### Windows 一键启动（推荐）
+
+直接双击项目根目录下的两个脚本即可，全程无需打开终端：
+
+| 脚本 | 作用 |
+|------|------|
+| `启动游戏.vbs` | 后台静默启动前后端（无命令行窗口），端口就绪后自动打开浏览器 |
+| `关闭游戏.vbs` | 一键停止前后端进程 |
+
+> - 若游戏已在运行，再次双击「启动游戏.vbs」只会打开浏览器，不会重复启动
+> - 启动超时会弹窗提示，运行日志见 `logs\dev.log`
+> - 关闭脚本会结束占用 5173/3001 端口的进程，前后端随之全部退出
+
+#### 命令行启动
 
 ```bash
 npm run dev:all
@@ -173,7 +144,7 @@ npm run dev:all
 
 ### 4. 打开浏览器访问
 
-浏览器访问 Vite 输出的地址（通常为 `http://localhost:5173`），即可进入游戏。
+使用「启动游戏.vbs」启动时会自动打开浏览器；用命令行启动时，浏览器访问 Vite 输出的地址（通常为 `http://localhost:5173`），即可进入游戏。
 
 ### 5. 开始游戏
 
